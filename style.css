@@ -1,0 +1,239 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Fondo */
+body {
+    background-image: url("huerto.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+
+/* Header */
+header {
+    background-color: rgb(11, 155, 11);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+header h1 {
+    font-size: clamp(1.2rem, 4vw, 2rem);
+}
+
+/* Navegación */
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: rgb(0, 0, 0);
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+nav a:hover,
+nav a:focus {
+    color: blue;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Footer */
+footer {
+    background-color: rgb(11, 155, 11);
+    padding: 20px;
+    text-align: center;
+    margin-top: auto;
+}
+
+footer svg {
+    width: 30px;
+    height: 30px;
+    fill: white;
+    vertical-align: middle;
+    margin-left: 10px;
+    transition: transform 0.3s ease;
+}
+
+footer a:hover svg {
+    transform: scale(1.1);
+}
+
+/* Contenedor principal */
+.contenedor-principal {
+    display: flex;
+    width: 100%;
+    gap: 40px;
+    padding: 40px;
+    box-sizing: border-box;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Izquierda: paneles de humedad */
+.izquierda {
+    width: 50%;
+    min-width: 300px;
+}
+
+.panel-titulo {
+    text-align: center;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    background-color: rgb(255, 255, 255);
+    padding: 10px 0;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.paneles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-gap: 30px;
+}
+
+.panel {
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: left;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    min-height: 150px;
+    transition: transform 0.3s ease;
+}
+
+.panel:hover {
+    transform: translateY(-2px);
+}
+
+.panel img {
+    width: 50px;
+    height: 50px;
+    margin-right: 20px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+/* Derecha: recuadros verticales */
+.derecha {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding-top: 40px;
+    min-width: 300px;
+}
+
+.recuadro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.etiqueta {
+    background-color: rgb(255, 255, 255);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: clamp(1.2rem, 2.5vw, 1.4rem);
+    width: 100%;
+    text-align: center;
+}
+
+.valor {
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 20px;
+    border-radius: 12px;
+    font-size: clamp(1.4rem, 3vw, 1.6rem);
+    width: 100%;
+    text-align: center;
+    font-weight: bold;
+    transition: transform 0.3s ease;
+}
+
+.valor:hover {
+    transform: scale(1.02);
+}
+
+/* Responsivo para tablets */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .contenedor-principal {
+        flex-direction: column;
+        padding: 20px;
+        gap: 30px;
+    }
+    
+    .izquierda,
+    .derecha {
+        width: 100%;
+        min-width: unset;
+    }
+    
+    .derecha {
+        padding-top: 0;
+    }
+    
+    .paneles {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+/* Responsivo para móviles */
+@media (max-width: 480px) {
+    nav {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+    }
+    
+    nav a {
+        text-align: center;
+        padding: 10px;
+    }
+    
+    .contenedor-principal {
+        padding: 15px;
+        gap: 20px;
+    }
+    
+    .panel {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+        min-height: 120px;
+    }
+    
+    .panel img {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+    
+    .valor {
+        padding: 25px 15px;
+    }
+}
